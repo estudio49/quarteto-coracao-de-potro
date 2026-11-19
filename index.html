@@ -28,7 +28,7 @@
     color: var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     line-height: 1.45;
-    padding-bottom: 150px;
+    padding-bottom: 140px;
   }
   .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
 
@@ -127,17 +127,24 @@
     background: var(--card); border-top: 1px solid var(--line);
     padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
   }
-  .bar .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .row { display: flex; gap: 10px; align-items: center; }
-  .bar input {
-    flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink);
+  .bar .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dados { margin-top: 28px; }
+  .dados h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 21px; margin: 0 2px 4px; }
+  .dica { margin: 0 2px 14px; font-size: 12.5px; color: var(--muted); }
+  .campo { display: block; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .campo input, .campo select {
+    display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; color: var(--ink);
     background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
     padding: 0 12px; min-height: 46px;
   }
-  .bar input:focus-visible, .size:focus-visible, .step button:focus-visible, .send:focus-visible {
+  .campo input[aria-invalid="true"], .campo select[aria-invalid="true"] { border-color: #b3261e; }
+  .par { display: grid; gap: 10px; }
+  .par.a { grid-template-columns: 110px minmax(0, 1fr); }
+  .par.b { grid-template-columns: minmax(0, 1fr) 96px; }
+  .campo input:focus-visible, .campo select:focus-visible, .size:focus-visible, .step button:focus-visible, .send:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 2px;
   }
-  .total { font-size: 13px; color: var(--muted); white-space: nowrap; text-align: right; }
+  .total { font-size: 13px; color: var(--muted); text-align: center; }
   .total b { color: var(--ink); font-weight: 600; }
   .send {
     appearance: none; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
@@ -188,15 +195,31 @@
   </details>
 <p class="how" id="how">Toque no tamanho para adicionar. Pode escolher mais de uma estampa.</p>
   <div id="lista"></div>
+
+  <section class="dados" id="dados" aria-labelledby="dados-t">
+    <h2 id="dados-t">Seus dados para envio</h2>
+    <p class="dica">Frete incluso. Usamos estes dados só para montar a mensagem do WhatsApp; nada fica salvo nesta página.</p>
+    <label class="campo">Nome completo<input id="nome" type="text" autocomplete="name"></label>
+    <label class="campo">CPF<input id="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"></label>
+    <label class="campo">CEP<input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+    <label class="campo">Rua ou avenida<input id="rua" type="text" autocomplete="address-line1"></label>
+    <div class="par a">
+      <label class="campo">Número<input id="numero" type="text" autocomplete="off" maxlength="10"></label>
+      <label class="campo">Complemento (opcional)<input id="compl" type="text" autocomplete="address-line2"></label>
+    </div>
+    <label class="campo">Bairro<input id="bairro" type="text" autocomplete="address-level3"></label>
+    <div class="par b">
+      <label class="campo">Cidade<input id="cidade" type="text" autocomplete="address-level2"></label>
+      <label class="campo">UF<select id="uf" autocomplete="address-level1"><option value="">UF</option></select></label>
+    </div>
+  </section>
+
   <p class="info" id="info"></p>
 </main>
 
 <div class="bar">
   <div class="wrap">
-    <div class="row">
-      <input id="nome" type="text" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome">
-      <div class="total" id="total" aria-live="polite">0 peças</div>
-    </div>
+    <div class="total" id="total" aria-live="polite">0 peças</div>
     <p class="msg" id="msg" role="status"></p>
     <button class="send" id="enviar" type="button" disabled>Enviar pedido pelo WhatsApp</button>
   </div>
@@ -205,9 +228,10 @@
 <script>
 /* ===== AJUSTES (edite só aqui) ===== */
 const WHATSAPP = "5549999854920";   // (49) 99985-4920
-const PRECO = 110;                               // preço por peça
-const PEDIDOS_ATE = "2026-11-08T21:00:00-03:00"; // fim da pré-venda (horário de Brasília); depois o formulário fecha
-const INFO = "Prazo, retirada e pagamento combinados pelo WhatsApp.";
+const PRECO = 150;       // preço por peça, com frete incluso
+const PEDIDOS_ATE = "";  // fim da pré-venda, ex.: "2026-11-30T21:00:00-03:00" (horário de Brasília). Vazio = sem data para fechar.
+const INFO = "Prazo de entrega e pagamento combinados pelo WhatsApp.";
+const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 
 const TAMANHOS = ["PP", "P", "M", "G", "GG", "G1", "G2", "G3"];
 // Para cada modelo, salve o mockup em mockups/<arquivo> (JPG, 4:5 de preferência).
@@ -223,10 +247,12 @@ const MODELOS = [
 ];
 /* =================================== */
 
-const fimPedidos = new Date(PEDIDOS_ATE);
-const aberto = Date.now() < fimPedidos.getTime();
+const fimPedidos = PEDIDOS_ATE ? new Date(PEDIDOS_ATE) : null;
+const aberto = !fimPedidos || Date.now() < fimPedidos.getTime();
 const fmtFim = (o) => fimPedidos.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", ...o });
-const textoFim = fmtFim({ day: "2-digit", month: "2-digit" }) + " às " + fmtFim({ hour: "2-digit", hour12: false }).replace(/^24/, "00") + "h";
+const textoFim = fimPedidos
+  ? fmtFim({ day: "2-digit", month: "2-digit" }) + " às " + fmtFim({ hour: "2-digit", hour12: false }).replace(/^24/, "00") + "h"
+  : "";
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const pedido = MODELOS.map(() => ({})); // [{ "M": 2, "G": 1 }, ...]
 
@@ -300,11 +326,13 @@ MODELOS.forEach((m, i) => {
 });
 
 $("preco").innerHTML = `<b>${brl(PRECO)}</b> por peça` +
-  (aberto ? `<small>Pedidos até ${textoFim}</small>` : `<small>Pré-venda encerrada</small>`);
+  (!aberto ? `<small>Pré-venda encerrada</small>`
+    : `<small>Frete incluso${textoFim ? " · pedidos até " + textoFim : ""}</small>`);
+
+UFS.forEach(u => $("uf").append(el("option", { value: u }, u)));
 
 if (!aberto) {
-  document.querySelectorAll(".size").forEach(b => { b.disabled = true; });
-  $("nome").disabled = true;
+  document.querySelectorAll(".size, #dados input, #dados select").forEach(b => { b.disabled = true; });
   $("how").textContent = "A pré-venda foi encerrada. Obrigado a todos!";
 }
 
@@ -324,6 +352,48 @@ function resumo() {
   $("msg").textContent = "";
 }
 
+const digitos = v => v.replace(/\D/g, "");
+const mascaraCpf = v => digitos(v).slice(0, 11)
+  .replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1-$2");
+const mascaraCep = v => digitos(v).slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
+$("cpf").addEventListener("input", e => { e.target.value = mascaraCpf(e.target.value); });
+$("cep").addEventListener("input", e => { e.target.value = mascaraCep(e.target.value); });
+
+function cpfValido(v) {
+  const c = digitos(v);
+  if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  const dv = n => {
+    let soma = 0;
+    for (let i = 0; i < n; i++) soma += Number(c[i]) * (n + 1 - i);
+    const r = (soma * 10) % 11;
+    return r === 10 ? 0 : r;
+  };
+  return dv(9) === Number(c[9]) && dv(10) === Number(c[10]);
+}
+
+// [campo, mensagem de erro, regra]
+const REGRAS = [
+  ["nome",   "Escreva seu nome completo.",       v => v.trim().split(/\s+/).filter(Boolean).length >= 2],
+  ["cpf",    "Confira o CPF.",                   cpfValido],
+  ["cep",    "Confira o CEP (8 números).",       v => digitos(v).length === 8],
+  ["rua",    "Escreva a rua ou avenida.",        v => v.trim().length >= 3],
+  ["numero", "Escreva o número (ou s/n).",       v => v.trim().length >= 1],
+  ["bairro", "Escreva o bairro.",                v => v.trim().length >= 2],
+  ["cidade", "Escreva a cidade.",                v => v.trim().length >= 2],
+  ["uf",     "Escolha o estado (UF).",           v => UFS.includes(v)],
+];
+REGRAS.forEach(([id]) => $(id).addEventListener("input", () => { $(id).removeAttribute("aria-invalid"); $("msg").textContent = ""; }));
+
+function validar() {
+  let primeiro = null;
+  for (const [id, erro, ok] of REGRAS) {
+    const campo = $(id);
+    if (ok(campo.value)) campo.removeAttribute("aria-invalid");
+    else { campo.setAttribute("aria-invalid", "true"); if (!primeiro) primeiro = { campo, erro }; }
+  }
+  return primeiro;
+}
+
 function mensagem() {
   const linhas = [];
   MODELOS.forEach((m, i) => {
@@ -331,15 +401,35 @@ function mensagem() {
     if (partes.length) linhas.push(`• ${m.nome}: ${partes.join(", ")}`);
   });
   const n = totalPecas();
-  let txt = `Olá! Quero fazer meu pedido da pré-venda do Quarteto Coração de Potro.\n\nNome: ${$("nome").value.trim()}\n\nPedido:\n${linhas.join("\n")}\n\nTotal: ${n} ${n === 1 ? "peça" : "peças"}`;
-  txt += ` (${brl(n * PRECO)})`;
-  return txt;
+  const v = id => $(id).value.trim();
+  const endereco = `${v("rua")}, ${v("numero")}${v("compl") ? " - " + v("compl") : ""}`;
+  return [
+    "Olá! Quero fazer meu pedido da pré-venda do Quarteto Coração de Potro.",
+    "",
+    "*Pedido*",
+    ...linhas,
+    `Total: ${n} ${n === 1 ? "peça" : "peças"} - ${brl(n * PRECO)} (frete incluso)`,
+    "",
+    "*Dados para envio*",
+    `Nome: ${v("nome")}`,
+    `CPF: ${mascaraCpf(v("cpf"))}`,
+    `Endereço: ${endereco}`,
+    `Bairro: ${v("bairro")}`,
+    `Cidade/UF: ${v("cidade")}/${v("uf")}`,
+    `CEP: ${mascaraCep(v("cep"))}`,
+  ].join("\n");
 }
 
 $("enviar").addEventListener("click", () => {
   const msg = $("msg");
   if (!aberto) { msg.textContent = "A pré-venda foi encerrada."; return; }
-  if (!$("nome").value.trim()) { msg.textContent = "Escreva seu nome para continuar."; $("nome").focus(); return; }
+  const erro = validar();
+  if (erro) {
+    msg.textContent = erro.erro;
+    erro.campo.scrollIntoView({ block: "center", behavior: "smooth" });
+    erro.campo.focus({ preventScroll: true });
+    return;
+  }
   if (!WHATSAPP) { msg.textContent = "WhatsApp ainda não configurado."; return; }
   window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
 });
