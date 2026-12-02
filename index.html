@@ -62,10 +62,7 @@
   .medidas[open] summary::after { content: "\2212"; }
   .medidas summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mbox { padding: 4px 14px 16px; }
-  .mbox svg { display: block; width: 190px; max-width: 70%; height: auto; margin: 0 auto 6px; }
-  .mbox svg .sh { fill: var(--soft); stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
-  .mbox svg .ln { stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; fill: none; }
-  .mbox svg text { font: 700 11px system-ui, sans-serif; fill: var(--accent-text); }
+  .mbox .medidas-img { display: block; width: 300px; max-width: 80%; height: auto; margin: 0 auto 8px; }
   .mbox table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
   .mbox th, .mbox td { padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--line); }
   .mbox thead th { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.25; }
@@ -169,16 +166,9 @@
     <details class="medidas">
     <summary>Tabela de medidas</summary>
     <div class="mbox">
-      <svg viewBox="0 0 200 170" role="img" aria-label="Desenho da camiseta indicando onde cada medida é tirada: A largura, B comprimento, C ombro, D manga">
-        <path class="sh" d="M72 20 L52 28 L22 50 L36 74 L52 64 L52 150 L148 150 L148 64 L164 74 L178 50 L148 28 L128 20 Q100 42 72 20 Z"/>
-        <path class="ln" d="M52 98 H148 M52 94 V102 M148 94 V102"/>
-        <path class="ln" d="M100 44 V150 M96 44 H104 M96 150 H104" transform="translate(0 0)"/>
-        <path class="ln" d="M66 12 L16 44"/>
-        <path class="ln" d="M12 58 L28 84"/>
-        <text x="106" y="90">A</text><text x="106" y="124">B</text><text x="34" y="22">C</text><text x="2" y="80">D</text>
-      </svg>
+      <img class="medidas-img" src="medidas.png" alt="Camiseta indicando onde cada medida é tirada: largura, comprimento, ombro e mangas" width="760" height="667" loading="lazy">
       <table>
-        <thead><tr><th>Tam.</th><th><b>A</b>Largura</th><th><b>B</b>Comprim.</th><th><b>C</b>Ombro</th><th><b>D</b>Manga</th></tr></thead>
+        <thead><tr><th>Tam.</th><th>Largura</th><th>Compr.</th><th>Ombro</th><th>Mangas</th></tr></thead>
         <tbody>
         <tr><th scope="row">PP</th><td>49</td><td>68</td><td>11</td><td>19</td></tr>
         <tr><th scope="row">P</th><td>51</td><td>70</td><td>12</td><td>20</td></tr>
