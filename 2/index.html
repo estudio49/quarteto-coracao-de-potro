@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coleção 2 · Quarteto Coração de Potro</title>
+<meta name="description" content="Coleção 2 do Quarteto Coração de Potro. Escolha a estampa e o tamanho.">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --bg: #ffffff;
+    --soft: #f5f1ea;
+    --card: #ffffff;
+    --ink: #1f1b16;
+    --muted: #6b645a;
+    --line: #ddd6ca;
+    --accent: #f4a340;
+    --accent-ink: #1f1b16;
+    --accent-text: #8f5208;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    padding-bottom: 140px;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 24px 0 8px; text-align: center; }
+  header img.logo { display: block; width: 200px; max-width: 60%; height: auto; margin: 0 auto 4px; }
+  header .tag {
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400; font-size: 30px; line-height: 1.15; margin: 10px 0 14px;
+  }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .specs {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+    margin-top: 16px; font-size: 13px; color: var(--ink);
+  }
+  .specs span + span::before { content: "·"; margin-right: 14px; color: var(--muted); }
+
+  .preco { margin-top: 18px !important; font-size: 15px; color: var(--ink) !important; }
+  .preco s { color: var(--muted); margin-right: 6px; }
+  .preco b { font-size: 20px; font-weight: 600; }
+  .preco small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--accent-text); }
+  .medidas { margin: 18px 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+  .medidas summary {
+    list-style: none; cursor: pointer; text-align: center; font-size: 14px; font-weight: 600;
+    min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius);
+  }
+  .medidas summary::-webkit-details-marker { display: none; }
+  .medidas summary::after { content: "+"; font-weight: 400; font-size: 18px; color: var(--muted); }
+  .medidas[open] summary::after { content: "\2212"; }
+  .medidas summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mbox { padding: 4px 14px 16px; }
+  .mbox svg { display: block; width: 190px; max-width: 70%; height: auto; margin: 0 auto 6px; }
+  .mbox svg .sh { fill: var(--soft); stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+  .mbox svg .ln { stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+  .mbox svg text { font: 700 11px system-ui, sans-serif; fill: var(--accent-text); }
+  .mbox table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .mbox th, .mbox td { padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+  .mbox thead th { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.25; }
+  .mbox thead th b { display: block; color: var(--accent-text); font-size: 13px; }
+  .mbox tbody th { font-weight: 600; text-align: left; padding-left: 8px; }
+  .mbox tbody tr:last-child th, .mbox tbody tr:last-child td { border-bottom: 0; }
+  .mbox .nota { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+  .how { margin: 22px 0 6px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  .item {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px; margin-top: 16px;
+  }
+  .mock {
+    position: relative; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden;
+    background: repeating-linear-gradient(45deg, transparent 0 10px, rgba(127,127,127,.06) 10px 20px);
+    border: 1px dashed var(--line);
+    display: grid; place-items: center;
+  }
+  .mock img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .mock .ph { font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .item h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400; font-size: 21px; margin: 14px 2px 10px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  }
+  .item h2 small { font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+
+  .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .size {
+    appearance: none; font: inherit; font-size: 14px; color: var(--ink);
+    background: transparent; border: 1px solid var(--line); border-radius: 10px;
+    min-height: 44px; cursor: pointer; position: relative;
+  }
+  .size:disabled { opacity: .45; cursor: not-allowed; }
+  .size[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .size .n {
+    position: absolute; top: -7px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px;
+    border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+    font-size: 12px; line-height: 20px; font-weight: 600;
+  }
+
+  .lines { margin-top: 10px; display: grid; gap: 6px; }
+  .line {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 14px; padding: 6px 4px 6px 12px; border-radius: 10px; background: var(--soft);
+  }
+  .step { display: flex; align-items: center; gap: 4px; }
+  .step button {
+    appearance: none; font: inherit; font-size: 18px; width: 40px; height: 40px;
+    border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .step output { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  .outra { margin: 32px 0 0; text-align: center; font-size: 14px; }
+  .outra a { color: var(--accent-text); font-weight: 600; }
+  .info { margin: 26px 2px 0; font-size: 12.5px; color: var(--muted); }
+
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: var(--card); border-top: 1px solid var(--line);
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  }
+  .bar .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dados { margin-top: 28px; }
+  .dados h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 21px; margin: 0 2px 4px; }
+  .dica { margin: 0 2px 14px; font-size: 12.5px; color: var(--muted); }
+  .campo { display: block; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .campo input, .campo select {
+    display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; color: var(--ink);
+    background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
+    padding: 0 12px; min-height: 46px;
+  }
+  .campo input[aria-invalid="true"], .campo select[aria-invalid="true"] { border-color: #b3261e; }
+  .par { display: grid; gap: 10px; }
+  .par.a { grid-template-columns: 110px minmax(0, 1fr); }
+  .par.b { grid-template-columns: minmax(0, 1fr) 96px; }
+  .campo input:focus-visible, .campo select:focus-visible, .size:focus-visible, .step button:focus-visible, .send:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .total { font-size: 13px; color: var(--muted); text-align: center; }
+  .total b { color: var(--ink); font-weight: 600; }
+  .send {
+    appearance: none; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px;
+    min-height: 50px; width: 100%;
+  }
+  .send:disabled { opacity: .45; cursor: not-allowed; }
+  .msg { font-size: 12.5px; color: var(--accent-text); min-height: 1em; margin: 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <img class="logo" src="../logo.png" alt="Quarteto Coração de Potro" width="500" height="500">
+  <h1>Coleção 2</h1>
+  <p>Escolha a estampa e o tamanho. Seu pedido segue direto para o nosso WhatsApp.</p>
+  <div class="specs"><span>Camiseta branca</span><span>100% algodão</span><span>PP ao G3</span></div>
+  <p class="preco" id="preco"></p>
+</header>
+
+<main class="wrap">
+    <details class="medidas">
+    <summary>Tabela de medidas</summary>
+    <div class="mbox">
+      <svg viewBox="0 0 200 170" role="img" aria-label="Desenho da camiseta indicando onde cada medida é tirada: A largura, B comprimento, C ombro, D manga">
+        <path class="sh" d="M72 20 L52 28 L22 50 L36 74 L52 64 L52 150 L148 150 L148 64 L164 74 L178 50 L148 28 L128 20 Q100 42 72 20 Z"/>
+        <path class="ln" d="M52 98 H148 M52 94 V102 M148 94 V102"/>
+        <path class="ln" d="M100 44 V150 M96 44 H104 M96 150 H104" transform="translate(0 0)"/>
+        <path class="ln" d="M66 12 L16 44"/>
+        <path class="ln" d="M12 58 L28 84"/>
+        <text x="106" y="90">A</text><text x="106" y="124">B</text><text x="34" y="22">C</text><text x="2" y="80">D</text>
+      </svg>
+      <table>
+        <thead><tr><th>Tam.</th><th><b>A</b>Largura</th><th><b>B</b>Comprim.</th><th><b>C</b>Ombro</th><th><b>D</b>Manga</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">PP</th><td>49</td><td>68</td><td>11</td><td>19</td></tr>
+        <tr><th scope="row">P</th><td>51</td><td>70</td><td>12</td><td>20</td></tr>
+        <tr><th scope="row">M</th><td>53</td><td>72</td><td>13</td><td>21</td></tr>
+        <tr><th scope="row">G</th><td>55</td><td>75</td><td>14</td><td>22</td></tr>
+        <tr><th scope="row">GG</th><td>58</td><td>78</td><td>15</td><td>23</td></tr>
+        <tr><th scope="row">G1</th><td>66</td><td>84</td><td>21</td><td>25</td></tr>
+        <tr><th scope="row">G2</th><td>68</td><td>86</td><td>22</td><td>26</td></tr>
+        <tr><th scope="row">G3</th><td>70</td><td>88</td><td>23</td><td>27</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Medidas da peça, em cm. Pode ocorrer variação de até 2&nbsp;cm.</p>
+    </div>
+  </details>
+<p class="how" id="how">Toque no tamanho para adicionar. Pode escolher mais de uma estampa.</p>
+  <div id="lista"></div>
+
+  <section class="dados" id="dados" aria-labelledby="dados-t">
+    <h2 id="dados-t">Seus dados para envio</h2>
+    <p class="dica">Frete incluso. Usamos estes dados só para montar a mensagem do WhatsApp; nada fica salvo nesta página.</p>
+    <label class="campo">Nome completo<input id="nome" type="text" autocomplete="name"></label>
+    <label class="campo">CPF<input id="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"></label>
+    <label class="campo">CEP<input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+    <label class="campo">Rua ou avenida<input id="rua" type="text" autocomplete="address-line1"></label>
+    <div class="par a">
+      <label class="campo">Número<input id="numero" type="text" autocomplete="off" maxlength="10"></label>
+      <label class="campo">Complemento (opcional)<input id="compl" type="text" autocomplete="address-line2"></label>
+    </div>
+    <label class="campo">Bairro<input id="bairro" type="text" autocomplete="address-level3"></label>
+    <div class="par b">
+      <label class="campo">Cidade<input id="cidade" type="text" autocomplete="address-level2"></label>
+      <label class="campo">UF<select id="uf" autocomplete="address-level1"><option value="">UF</option></select></label>
+    </div>
+  </section>
+
+  <p class="info" id="info"></p>
+  <p class="outra"><a href="../">Ver também a coleção 1 →</a></p>
+</main>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="total" id="total" aria-live="polite">0 peças</div>
+    <p class="msg" id="msg" role="status"></p>
+    <button class="send" id="enviar" type="button" disabled>Enviar pedido pelo WhatsApp</button>
+  </div>
+</div>
+
+<script>
+/* ===== AJUSTES (edite só aqui) ===== */
+const WHATSAPP = "5549999854920";   // (49) 99985-4920
+const PRECO = 150;       // preço por peça, com frete incluso
+const PEDIDOS_ATE = "";  // fim da pré-venda, ex.: "2026-11-30T21:00:00-03:00" (horário de Brasília). Vazio = sem data para fechar.
+const INFO = "Envio em até 5 dias úteis, mais o prazo dos Correios. Pagamento combinado pelo WhatsApp.";
+const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+
+const TAMANHOS = ["PP", "P", "M", "G", "GG", "G1", "G2", "G3"];
+// Para cada modelo, salve o mockup em mockups/<arquivo> (JPG, 4:5 de preferência).
+const MODELOS = [
+  { nome: "O último tirão",            arquivo: "o-ultimo-tirao.jpg" },
+  { nome: "Redomão",                   arquivo: "redomao.jpg" },
+  { nome: "Proseando",                 arquivo: "proseando.jpg" },
+  { nome: "Aporreado",                 arquivo: "aporreado.jpg" },
+  { nome: "Com a tropilha por diante", arquivo: "com-a-tropilha-por-diante.jpg" },
+];
+/* =================================== */
+
+const fimPedidos = PEDIDOS_ATE ? new Date(PEDIDOS_ATE) : null;
+const aberto = !fimPedidos || Date.now() < fimPedidos.getTime();
+const fmtFim = (o) => fimPedidos.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", ...o });
+const textoFim = fimPedidos
+  ? fmtFim({ day: "2-digit", month: "2-digit" }) + " às " + fmtFim({ hour: "2-digit", hour12: false }).replace(/^24/, "00") + "h"
+  : "";
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const pedido = MODELOS.map(() => ({})); // [{ "M": 2, "G": 1 }, ...]
+
+const $ = id => document.getElementById(id);
+const lista = $("lista");
+
+function el(tag, attrs = {}, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  filhos.forEach(f => e.append(f));
+  return e;
+}
+
+function mudar(i, t, delta) {
+  const novo = (pedido[i][t] || 0) + delta;
+  if (novo <= 0) delete pedido[i][t]; else pedido[i][t] = Math.min(novo, 99);
+  desenhar(i);
+  resumo();
+}
+
+function desenhar(i) {
+  const card = lista.children[i];
+  const sel = pedido[i];
+  const qtdModelo = Object.values(sel).reduce((a, b) => a + b, 0);
+
+  card.querySelector("h2 small").textContent = qtdModelo ? `${qtdModelo} ${qtdModelo > 1 ? "peças" : "peça"}` : "";
+
+  card.querySelectorAll(".size").forEach(b => {
+    const t = b.dataset.t, q = sel[t] || 0;
+    b.setAttribute("aria-pressed", q ? "true" : "false");
+    const n = b.querySelector(".n");
+    if (q) { if (n) n.textContent = q; else b.append(el("span", { class: "n" }, String(q))); }
+    else if (n) n.remove();
+  });
+
+  const linhas = card.querySelector(".lines");
+  linhas.replaceChildren(...TAMANHOS.filter(t => sel[t]).map(t =>
+    el("div", { class: "line" },
+      el("span", {}, `Tamanho ${t}`),
+      el("div", { class: "step" },
+        el("button", { type: "button", "aria-label": `Menos um ${t}`, onclick: () => mudar(i, t, -1) }, "−"),
+        el("output", {}, String(sel[t])),
+        el("button", { type: "button", "aria-label": `Mais um ${t}`, onclick: () => mudar(i, t, 1) }, "+")
+      )
+    )
+  ));
+}
+
+MODELOS.forEach((m, i) => {
+  const img = el("img", { src: `mockups/${m.arquivo}`, alt: `Camiseta ${m.nome}`, loading: "lazy" });
+  img.addEventListener("error", () => img.remove());
+  const mock = el("div", { class: "mock" }, el("span", { class: "ph" }, "Mockup em breve"), img);
+
+  const tams = el("div", { class: "sizes", role: "group", "aria-label": `Tamanhos da camiseta ${m.nome}` },
+    ...TAMANHOS.map(t => el("button", {
+      class: "size", type: "button", "data-t": t, "aria-pressed": "false",
+      "aria-label": `Adicionar tamanho ${t}`, onclick: () => mudar(i, t, 1)
+    }, t))
+  );
+
+  lista.append(el("section", { class: "item" },
+    mock,
+    el("h2", {}, el("span", {}, m.nome), el("small", {})),
+    tams,
+    el("div", { class: "lines" })
+  ));
+});
+
+$("preco").innerHTML = `<b>${brl(PRECO)}</b> por peça` +
+  (!aberto ? `<small>Pré-venda encerrada</small>`
+    : `<small>Frete incluso · envio em até 5 dias úteis, mais o prazo dos Correios${textoFim ? " · pedidos até " + textoFim : ""}</small>`);
+
+UFS.forEach(u => $("uf").append(el("option", { value: u }, u)));
+
+if (!aberto) {
+  document.querySelectorAll(".size, #dados input, #dados select").forEach(b => { b.disabled = true; });
+  $("how").textContent = "A pré-venda foi encerrada. Obrigado a todos!";
+}
+
+if (INFO) $("info").textContent = INFO;
+
+function totalPecas() {
+  return pedido.reduce((s, sel) => s + Object.values(sel).reduce((a, b) => a + b, 0), 0);
+}
+
+function resumo() {
+  const n = totalPecas();
+  let txt = `<b>${n}</b> ${n === 1 ? "peça" : "peças"}`;
+  if (n) txt += ` · <b>${brl(n * PRECO)}</b>`;
+  $("total").innerHTML = txt;
+  $("enviar").disabled = !aberto || n === 0;
+  if (!aberto) $("enviar").textContent = "Pré-venda encerrada";
+  $("msg").textContent = "";
+}
+
+const digitos = v => v.replace(/\D/g, "");
+const mascaraCpf = v => digitos(v).slice(0, 11)
+  .replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1-$2");
+const mascaraCep = v => digitos(v).slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
+$("cpf").addEventListener("input", e => { e.target.value = mascaraCpf(e.target.value); });
+$("cep").addEventListener("input", e => { e.target.value = mascaraCep(e.target.value); });
+
+function cpfValido(v) {
+  const c = digitos(v);
+  if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  const dv = n => {
+    let soma = 0;
+    for (let i = 0; i < n; i++) soma += Number(c[i]) * (n + 1 - i);
+    const r = (soma * 10) % 11;
+    return r === 10 ? 0 : r;
+  };
+  return dv(9) === Number(c[9]) && dv(10) === Number(c[10]);
+}
+
+// [campo, mensagem de erro, regra]
+const REGRAS = [
+  ["nome",   "Escreva seu nome completo.",       v => v.trim().split(/\s+/).filter(Boolean).length >= 2],
+  ["cpf",    "Confira o CPF.",                   cpfValido],
+  ["cep",    "Confira o CEP (8 números).",       v => digitos(v).length === 8],
+  ["rua",    "Escreva a rua ou avenida.",        v => v.trim().length >= 3],
+  ["numero", "Escreva o número (ou s/n).",       v => v.trim().length >= 1],
+  ["bairro", "Escreva o bairro.",                v => v.trim().length >= 2],
+  ["cidade", "Escreva a cidade.",                v => v.trim().length >= 2],
+  ["uf",     "Escolha o estado (UF).",           v => UFS.includes(v)],
+];
+REGRAS.forEach(([id]) => $(id).addEventListener("input", () => { $(id).removeAttribute("aria-invalid"); $("msg").textContent = ""; }));
+
+function validar() {
+  let primeiro = null;
+  for (const [id, erro, ok] of REGRAS) {
+    const campo = $(id);
+    if (ok(campo.value)) campo.removeAttribute("aria-invalid");
+    else { campo.setAttribute("aria-invalid", "true"); if (!primeiro) primeiro = { campo, erro }; }
+  }
+  return primeiro;
+}
+
+function mensagem() {
+  const linhas = [];
+  MODELOS.forEach((m, i) => {
+    const partes = TAMANHOS.filter(t => pedido[i][t]).map(t => `${t} x${pedido[i][t]}`);
+    if (partes.length) linhas.push(`• ${m.nome}: ${partes.join(", ")}`);
+  });
+  const n = totalPecas();
+  const v = id => $(id).value.trim();
+  const endereco = `${v("rua")}, ${v("numero")}${v("compl") ? " - " + v("compl") : ""}`;
+  return [
+    "Olá! Quero fazer meu pedido da coleção 2 do Quarteto Coração de Potro.",
+    "",
+    "*Pedido*",
+    ...linhas,
+    `Total: ${n} ${n === 1 ? "peça" : "peças"} - ${brl(n * PRECO)} (frete incluso)`,
+    "Envio em até 5 dias úteis, mais o prazo dos Correios.",
+    "",
+    "*Dados para envio*",
+    `Nome: ${v("nome")}`,
+    `CPF: ${mascaraCpf(v("cpf"))}`,
+    `Endereço: ${endereco}`,
+    `Bairro: ${v("bairro")}`,
+    `Cidade/UF: ${v("cidade")}/${v("uf")}`,
+    `CEP: ${mascaraCep(v("cep"))}`,
+  ].join("\n");
+}
+
+$("enviar").addEventListener("click", () => {
+  const msg = $("msg");
+  if (!aberto) { msg.textContent = "A pré-venda foi encerrada."; return; }
+  const erro = validar();
+  if (erro) {
+    msg.textContent = erro.erro;
+    erro.campo.scrollIntoView({ block: "center", behavior: "smooth" });
+    erro.campo.focus({ preventScroll: true });
+    return;
+  }
+  if (!WHATSAPP) { msg.textContent = "WhatsApp ainda não configurado."; return; }
+  window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
+});
+
+resumo();
+</script>
+</body>
+</html>
